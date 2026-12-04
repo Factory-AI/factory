@@ -1,0 +1,45 @@
+---
+title: GMI Cloud
+description: Use GMI Cloud models in Droid with your own API key
+keywords: ['gmi cloud', 'gmicloud', 'api key', 'byok', 'inference', 'custom model']
+---
+
+Connect Droid to GMI Cloud using its OpenAI-compatible Chat Completions API.
+
+## Configuration
+
+1. Create an API key in the [GMI Cloud console](https://console.gmicloud.ai/).
+2. Set `GMI_API_KEY` in the shell where you launch Droid. In Bash, you can enter it without echoing it or saving it in your shell history:
+
+   ```bash
+   read -rsp 'GMI Cloud API key: ' GMI_API_KEY
+   printf '\n'
+   export GMI_API_KEY
+   ```
+
+3. Add this configuration to `~/.factory/settings.json`. If `customModels` already exists, append the model entry to that array and leave your other settings intact.
+
+   ```json
+   {
+     "customModels": [
+       {
+         "model": "zai-org/GLM-5.2-FP8",
+         "displayName": "GLM-5.2 [GMI Cloud]",
+         "baseUrl": "https://api.gmi-serving.com/v1",
+         "apiKey": "${GMI_API_KEY}",
+         "provider": "generic-chat-completion-api",
+         "maxOutputTokens": 16384
+       }
+     ]
+   }
+   ```
+
+## Verify the connection
+
+1. From the same shell, launch `droid` and sign in to Factory if prompted.
+2. Run `/model` and select **GLM-5.2 [GMI Cloud]** under **Custom models**.
+3. Send a short prompt, such as `Reply with "GMI Cloud connection verified." Do not use tools.`, and confirm that Droid returns a response with the GMI Cloud model selected.
+
+If you get an authentication error, check that `GMI_API_KEY` is set in the shell that launched Droid and that the key is active in the GMI Cloud console. To use another model, copy its exact model ID from the GMI Cloud catalog and replace the `model` and `displayName` values.
+
+See the [GMI Cloud Droid guide](https://docs.gmicloud.ai/coding-tools/factory) for more model examples.
