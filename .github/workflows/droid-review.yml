@@ -79,16 +79,16 @@ jobs:
       # run leaves the pull request to the run that replaced it. A fork's run
       # has no OIDC token, so the step would only fail there; a dispatch for
       # a fork's pull request runs here and Factory skips it as a fork.
-      # The risk sub-action exists only on droid-action's dev-internal branch
-      # and tracks the backend deployed at staging.api.factory.ai (Factory's
-      # production deployment of factory-mono's dev branch), so it is left
-      # unpinned.
-      - name: Run Risk Assessment
+      # The autoapprove sub-action exists only on droid-action's dev-internal
+      # branch and tracks the backend deployed at staging.api.factory.ai
+      # (Factory's production deployment of factory-mono's dev branch), so it is
+      # left unpinned.
+      - name: Run Autoapprove
         if: >-
           !cancelled() &&
           (github.event_name != 'pull_request' ||
            github.event.pull_request.head.repo.full_name == github.repository)
-        uses: Factory-AI/droid-action/risk@dev-internal
+        uses: Factory-AI/droid-action/autoapprove@dev-internal
         with:
           factory_api_key: ${{ secrets.FACTORY_API_KEY }}
           pr_number: ${{ inputs.pr_number }}
