@@ -1,0 +1,33 @@
+---
+title: Infron
+description: Configure GPT-5 mini through Infron using the Responses API
+keywords: ['infron', 'api key', 'byok', 'custom model']
+---
+
+To use GPT-5 mini through Infron, set `provider` to `openai`. This selects the Responses API. The `baseUrl` directs requests to Infron's gateway, so use an Infron API key.
+
+## Configuration
+
+Set `INFRON_API_KEY` in the environment where you launch Droid. In `~/.factory/settings.json`, append the model object to your existing `customModels` array. If you're starting with an empty file, use the entire example.
+
+```json
+{
+  "customModels": [
+    {
+      "model": "openai/gpt-5-mini",
+      "displayName": "GPT-5 mini [Infron]",
+      "baseUrl": "https://llm.onerouter.pro/v1",
+      "apiKey": "${INFRON_API_KEY}",
+      "provider": "openai"
+    }
+  ]
+}
+```
+
+Start Droid and run `/model`. Under **Custom models**, select **GPT-5 mini [Infron]**.
+
+## Check the request
+
+- If Droid can't find the model, copy the full `id` from the [Infron model catalog](https://llm.onerouter.pro/v1/models), including the `openai/` prefix.
+- If the endpoint returns a 404, keep `/v1` in `baseUrl` and leave off `/responses`. The [model API reference](https://infron.ai/models/openai/gpt-5-mini/api-reference) lists the full request URL.
+- If authentication fails, check that the process running Droid inherits `INFRON_API_KEY`. Variable expansion requires `settings.json` or `settings.local.json`. See [BYOK configuration](/cli/byok/overview).
